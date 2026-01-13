@@ -374,13 +374,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Built with NumPy, Scikit-learn, and SentenceTransformers
 - Special thanks to the open-source community
 
-## 📞 Contact
 
-**Project Maintainer**: Your Name
-
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
-- LinkedIn: [Your Profile](https://linkedin.com/in/yourprofile)
 
 ## 🔗 Related Projects
 
@@ -399,5 +393,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [ ] Kubernetes deployment templates
 
 ---
-
-⭐ **If you find this project helpful, please consider giving it a star!** ⭐
