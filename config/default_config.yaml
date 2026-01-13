@@ -1,0 +1,94 @@
+# Default Configuration for Recommendation System
+# This file contains all configurable parameters
+
+# Model Configuration
+model:
+  # Content-Based Recommender
+  content_based:
+    batch_size: 1000
+    n_jobs: -1  # -1 for all CPU cores
+    random_state: 42
+    normalize_embeddings: true
+  
+  # User-Based Recommender
+  user_based:
+    k_neighbors: 50
+    similarity_metric: "cosine"  # Options: cosine, pearson, jaccard
+    min_common_items: 3
+    n_jobs: -1
+    precompute_similarities: false
+
+# Feature Engineering
+encoders:
+  # TF-IDF Configuration
+  tfidf:
+    max_features: 1000
+    ngram_range: [1, 2]
+    min_df: 2
+    max_df: 0.95
+    use_idf: true
+  
+  # Sentence Transformer Configuration
+  sentence_transformer:
+    model_name: "all-MiniLM-L6-v2"
+    batch_size: 32
+    device: null  # null for auto, "cuda" or "cpu"
+  
+  # Numerical Encoder
+  numerical:
+    with_mean: true
+    with_std: true
+  
+  # Hybrid Encoder
+  hybrid:
+    text_encoder: "tfidf"  # Options: tfidf, sentence-transformer
+    text_weight: 0.5
+    numerical_weight: 0.5
+
+# Data Configuration
+data:
+  interaction_sparsity_threshold: 0.99  # Warn if sparsity exceeds this
+  min_user_interactions: 5  # Minimum interactions per user
+  min_item_interactions: 3  # Minimum interactions per item
+
+# Recommendation Configuration
+recommendation:
+  default_top_k: 10
+  exclude_seen: true
+  diversity_threshold: 0.3  # Minimum diversity score
+  max_recommendations_per_batch: 10000
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "precision"
+    - "recall"
+    - "ndcg"
+    - "map"
+    - "hit_rate"
+    - "coverage"
+  k_values: [5, 10, 20]
+  test_size: 0.2
+  random_state: 42
+
+# Performance Configuration
+performance:
+  cache_user_neighborhoods: true
+  cache_size_mb: 1024  # Maximum cache size in MB
+  enable_profiling: false
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+# Storage Configuration
+storage:
+  model_dir: "models/"
+  data_dir: "data/"
+  log_dir: "logs/"
+  checkpoint_frequency: 1000  # Save checkpoint every N iterations
+
+# Deployment Configuration
+deployment:
+  mode: "batch"  # Options: batch, realtime, hybrid
+  batch_schedule: "0 2 * * *"  # Cron format: 2 AM daily
+  api_port: 8000
+  api_workers: 4
+  max_requests_per_second: 100
